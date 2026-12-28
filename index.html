@@ -10,7 +10,7 @@
       --surface: #ffffff;
       --ink: #11181c;
       --muted: #4d5b66;
-      --line: rgba(17, 24, 28, 0.10);
+      --line: rgba(17, 24, 28, 0.12);
 
       --serve: #ea580c;
       --serve-grad: linear-gradient(135deg, #ff7a18 0%, #f59e0b 100%);
@@ -29,11 +29,12 @@
       --care-tint: #e8f1ff;
 
       --develop: #15803d;
-      --develop-grad: linear-gradient(135deg, #0f3d26 0%, #16a34a 55%, #22c55e 100%);
+      --develop-grad: linear-gradient(135deg, #0b2e1d 0%, #14532d 55%, #16a34a 100%);
       --develop-tint: #e3f7eb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background:
         radial-gradient(circle at 90% 5%, rgba(22, 163, 74, 0.14), transparent 35%),
@@ -46,29 +47,31 @@
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    /* Top bar with logo */
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      height: 74px;
+      gap: 24px;
+      min-height: 92px;
+      padding: 10px 0;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       text-decoration: none;
+      flex-shrink: 0;
     }
     .brand img {
-      height: 48px;
+      height: 72px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -76,7 +79,8 @@
     .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      align-items: center;
+      gap: 22px;
       font-size: 14px;
       font-weight: 700;
     }
@@ -85,6 +89,12 @@
       text-decoration: none;
     }
     .nav a:hover { color: var(--develop); }
+    .nav-cta {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--develop);
+      color: #ffffff !important;
+    }
 
     /* Hero */
     .hero {
@@ -97,7 +107,7 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.02fr 0.98fr;
       gap: 36px;
       align-items: center;
     }
@@ -146,13 +156,9 @@
       background: #ffffff;
       box-shadow: 0 18px 40px rgba(17, 24, 28, 0.10);
     }
-    .banner-box img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    .banner-box img { display: block; width: 100%; height: auto; }
 
-    /* Section 2: 2x2 */
+    /* Sections */
     section { padding: 72px 0; border-bottom: 1px solid var(--line); }
     .sec-head { margin-bottom: 28px; }
     h2 { font-size: clamp(28px, 3.8vw, 44px); letter-spacing: -0.02em; }
@@ -218,33 +224,29 @@
       font-weight: 800;
     }
 
-    /* Section 3: NovaGreen · Develop */
+    /* NovaGreen · Develop */
     .machine {
-      position: relative;
       background: var(--develop-grad);
       color: #ffffff;
       border-radius: 24px;
       padding: 48px;
       display: grid;
       gap: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 44px rgba(21, 128, 61, 0.24);
+      box-shadow: 0 20px 44px rgba(20, 83, 45, 0.25);
     }
     .machine-tag {
       display: inline-flex;
-      align-items: center;
       width: fit-content;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
-    .machine p { color: rgba(255, 255, 255, 0.92); max-width: 62ch; font-size: 17px; }
-    .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .machine p { color: rgba(255, 255, 255, 0.92); max-width: 66ch; font-size: 17px; }
+    .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .chip {
       padding: 14px 16px;
       border-radius: 12px;
@@ -253,7 +255,7 @@
       font-weight: 700;
     }
 
-    /* Section 4: Why NovaGreen */
+    /* Why */
     .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .why-item {
       background: var(--surface);
@@ -268,13 +270,84 @@
     .why-item strong { font-size: 19px; color: #15803d; }
     .why-item span { color: var(--muted); }
 
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-card, .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(17, 24, 28, 0.05);
+    }
+    .contact-list { display: grid; gap: 16px; margin-top: 12px; }
+    .contact-row strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .contact-row span { font-size: 16px; font-weight: 600; }
+    .contact-form { display: grid; gap: 14px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font: inherit;
+      background: #f9fbfa;
+    }
+    .contact-form button {
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--develop);
+      color: #ffffff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #0d1f16;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 44px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-logo {
+      height: 56px;
+      width: auto;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    footer a { color: rgba(255, 255, 255, 0.82); text-decoration: none; display: block; margin-bottom: 6px; }
+    footer a:hover { color: #ffffff; }
+    .footer-bottom {
+      padding-top: 18px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid, .contacts-grid, .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
       .grid-2x2, .why { grid-template-columns: 1fr; }
       .machine { padding: 28px; }
       .nav { display: none; }
+      .brand img { height: 56px; }
     }
   </style>
 </head>
@@ -287,7 +360,8 @@
       <nav class="nav">
         <a href="#directions">Direcții</a>
         <a href="#develop">Develop</a>
-        <a href="#contact">Avantaje</a>
+        <a href="#why">Avantaje</a>
+        <a class="nav-cta" href="#contact">Contacte</a>
       </nav>
     </div>
   </header>
@@ -308,7 +382,7 @@
         </div>
       </div>
       <div class="banner-box">
-        <img src="./NovaGreen%20Banner%20ro.jpg" alt="NovaGreen — Plastic made to last" />
+        <img src="./NovaGreen%20Banner%20EN.jpg" alt="NovaGreen — Plastic made to last" />
       </div>
     </div>
   </section>
@@ -328,7 +402,7 @@
               <h3>Veselă și accesorii reutilizabile</h3>
               <p>Farfurii, boluri, pahare și tacâmuri pentru evenimente și HoReCa.</p>
             </div>
-            <a class="cta" href="#contact">Descoperă colecția →</a>
+            <a class="cta" href="#contact">Solicită oferta →</a>
           </div>
         </article>
 
@@ -341,7 +415,7 @@
               <h3>Soluții pentru instalații electrice</h3>
               <p>Doze de aparat 45/60 mm, cleme D16, D20, D25 și accesorii tehnice.</p>
             </div>
-            <a class="cta" href="#contact">Descoperă produsele →</a>
+            <a class="cta" href="#contact">Solicită oferta →</a>
           </div>
         </article>
 
@@ -354,7 +428,7 @@
               <h3>Produse pentru industrie și logistică</h3>
               <p>Paleți din plastic, containere tehnice și repere industriale.</p>
             </div>
-            <a class="cta" href="#contact">Descoperă produsele →</a>
+            <a class="cta" href="#contact">Solicită oferta →</a>
           </div>
         </article>
 
@@ -367,7 +441,7 @@
               <h3>Recipiente și accesorii pentru sectorul medical</h3>
               <p>Containere pentru analize, recipiente medicale și repere specializate.</p>
             </div>
-            <a class="cta" href="#contact">Descoperă produsele →</a>
+            <a class="cta" href="#contact">Solicită oferta →</a>
           </div>
         </article>
       </div>
@@ -377,19 +451,33 @@
   <section id="develop">
     <div class="wrap">
       <div class="machine">
-        <div class="machine-tag">NovaGreen · Develop · Echipamente atipice</div>
-        <h2>Ai o idee? Noi îi dăm formă.</h2>
+        <div class="machine-tag">NovaGreen · Develop · Echipamente nestandard</div>
+        <h2>Proiectare și fabricare de echipamente atipice.</h2>
         <p>
-          Direcție dedicată echipamentelor nestandard și proiectelor la comandă — de la schiță și matrițe până la injecție mase plastice.
+          Direcție inginerească dedicată construirii, modernizării și adaptării echipamentelor nestandard, matrițelor și liniilor tehnologice la cerințele B2B.
         </p>
         <div class="chips">
-          <div class="chip">Proiectare și dezvoltare produs</div>
-          <div class="chip">Realizare și adaptare matrițe</div>
-          <div class="chip">Injecție mase plastice</div>
-          <div class="chip">Personalizare și branding</div>
-          <div class="chip">Producție în serie</div>
-          <div class="chip">Private Label</div>
+          <div class="chip">Echipamente nestandard la comandă</div>
+          <div class="chip">Modernizare și mentenanță utilaje</div>
+          <div class="chip">Proiectare și execuție matrițe</div>
+          <div class="chip">Injecție mase plastice în serie</div>
+          <div class="chip">Prelucrare mecanică (CNC / strung)</div>
+          <div class="chip">Soluții de procesare și reciclare</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>De ce NovaGreen</h2>
+      </div>
+      <div class="why">
+        <div class="why-item"><strong>Producție locală</strong><span>Produse fabricate în Republica Moldova.</span></div>
+        <div class="why-item"><strong>Inginerie proprie</strong><span>De la schiță și matrițe până la utilaje atipice.</span></div>
+        <div class="why-item"><strong>Personalizare</strong><span>Culori, forme și identitate vizuală adaptată.</span></div>
+        <div class="why-item"><strong>Parteneriate B2B</strong><span>Condiții comerciale pentru distribuitori și industrie.</span></div>
       </div>
     </div>
   </section>
@@ -397,15 +485,55 @@
   <section id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <h2>De ce NovaGreen</h2>
+        <h2>Contacte</h2>
       </div>
-      <div class="why">
-        <div class="why-item"><strong>Producție locală</strong><span>Produse fabricate în Republica Moldova.</span></div>
-        <div class="why-item"><strong>Flexibilitate</strong><span>Soluții adaptate cerințelor partenerilor noștri.</span></div>
-        <div class="why-item"><strong>Personalizare</strong><span>Culori, forme și identitate vizuală personalizată.</span></div>
-        <div class="why-item"><strong>Parteneriate B2B</strong><span>Condiții comerciale pentru distribuitori și clienți industriali.</span></div>
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <h3>Departamentul B2B și Inginerie</h3>
+          <div class="contact-list">
+            <div class="contact-row"><strong>Adresă</strong><span>Chișinău, Republica Moldova (de completat)</span></div>
+            <div class="contact-row"><strong>Vânzări și produse (Serve / Connect / Move / Care)</strong><span>+373 XX XXX XXX (de completat)</span></div>
+            <div class="contact-row"><strong>Echipamente nestandard (NovaGreen · Develop)</strong><span>+373 XX XXX XXX (de completat)</span></div>
+            <div class="contact-row"><strong>E-mail</strong><span>office@novagreen.md (de completat)</span></div>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Cererea este pregătită pentru trimitere.');">
+          <h3>Solicită o ofertă sau o discuție tehnică</h3>
+          <input type="text" placeholder="Compania / Numele" required />
+          <input type="email" placeholder="E-mail sau telefon" required />
+          <textarea rows="4" placeholder="Direcția (Serve, Connect, Move, Care, Develop) și volumul estimat..."></textarea>
+          <button type="submit">Trimite solicitarea</button>
+        </form>
       </div>
     </div>
   </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="./logo.jpeg" alt="NovaGreen" />
+          <p>Soluții din polimeri și echipamente nestandard pentru companii B2B.</p>
+        </div>
+        <div>
+          <strong>Direcții</strong>
+          <a href="#directions">Serve · HoReCa</a>
+          <a href="#directions">Connect · Electro</a>
+          <a href="#directions">Move · Logistică</a>
+          <a href="#directions">Care · Medical</a>
+          <a href="#develop">Develop · Echipamente atipice</a>
+        </div>
+        <div>
+          <strong>Navigare</strong>
+          <a href="#why">De ce NovaGreen</a>
+          <a href="#contact">Contacte</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© NovaGreen — Concept B2B</span>
+        <span>Republica Moldova</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
