@@ -39,9 +39,9 @@
       padding: 84px 0 72px;
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(circle at 88% 18%, rgba(22, 163, 74, 0.18), transparent 42%),
-        radial-gradient(circle at 12% 82%, rgba(242, 140, 40, 0.18), transparent 42%),
-        linear-gradient(180deg, #ffffff 0%, #f3f7f4 100%);
+        radial-gradient(circle at 88% 18%, rgba(22, 163, 74, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 82%, rgba(242, 140, 40, 0.22), transparent 44%),
+        linear-gradient(180deg, #ffffff 0%, #f1f8f4 100%);
     }
     .tag {
       display: inline-flex;
@@ -58,12 +58,23 @@
       margin-bottom: 20px;
     }
     h1 {
-      font-size: clamp(40px, 6.5vw, 84px);
+      font-size: clamp(42px, 6.8vw, 88px);
       line-height: 0.98;
       letter-spacing: -0.03em;
       text-transform: uppercase;
       max-width: 14ch;
       margin-bottom: 20px;
+      background: linear-gradient(95deg, #0b875b 0%, #16a34a 45%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(22, 163, 74, 0.18));
+    }
+    .hero-accent {
+      background: linear-gradient(90deg, #f28c28 0%, #16a34a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
     .hero p {
       max-width: 62ch;
@@ -202,7 +213,7 @@
   <header class="hero">
     <div class="wrap">
       <div class="tag">NovaGreen · Develop</div>
-      <h1>Plastic. Făcut să reziste.</h1>
+      <h1>Plastic. Făcut să <span class="hero-accent">reziste.</span></h1>
       <p>
         Produse din plastic pentru viața de zi cu zi și industrie.
         De la veselă reutilizabilă la componente tehnice și soluții personalizate pentru afaceri.
