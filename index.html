@@ -6,27 +6,39 @@
   <title>NovaGreen — Concept B2B</title>
   <style>
     :root {
-      --bg: #f5f7f6;
+      --bg: #eef4f0;
       --surface: #ffffff;
-      --ink: #13181c;
-      --muted: #55606c;
-      --line: rgba(19, 24, 28, 0.10);
+      --ink: #11181c;
+      --muted: #4d5b66;
+      --line: rgba(17, 24, 28, 0.10);
 
-      --serve: #f28c28;
-      --serve-soft: #fff2e4;
-      --connect: #eab308;
-      --connect-soft: #fef9db;
-      --move: #525b66;
-      --move-soft: #edf0f3;
-      --care: #2563eb;
-      --care-soft: #eaf1ff;
-      --create: #16a34a;
-      --create-soft: #e6f7ed;
+      --serve: #ea580c;
+      --serve-grad: linear-gradient(135deg, #ff7a18 0%, #f59e0b 100%);
+      --serve-tint: #fff3e6;
+
+      --connect: #ca8a04;
+      --connect-grad: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+      --connect-tint: #fef9d6;
+
+      --move: #0f766e;
+      --move-grad: linear-gradient(135deg, #334155 0%, #0d9488 100%);
+      --move-tint: #e6f4f1;
+
+      --care: #1d4ed8;
+      --care-grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      --care-tint: #e8f1ff;
+
+      --create: #15803d;
+      --create-grad: linear-gradient(135deg, #0f3d26 0%, #16a34a 55%, #22c55e 100%);
+      --create-tint: #e3f7eb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 90% 5%, rgba(22, 163, 74, 0.14), transparent 35%),
+        radial-gradient(circle at 8% 35%, rgba(234, 88, 12, 0.10), transparent 35%),
+        var(--bg);
       color: var(--ink);
       font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
       line-height: 1.5;
@@ -36,42 +48,41 @@
 
     /* Hero */
     .hero {
-      padding: 84px 0 72px;
+      padding: 80px 0 68px;
       border-bottom: 1px solid var(--line);
       background:
-        radial-gradient(circle at 88% 18%, rgba(22, 163, 74, 0.24), transparent 44%),
-        radial-gradient(circle at 12% 82%, rgba(242, 140, 40, 0.22), transparent 44%),
-        linear-gradient(180deg, #ffffff 0%, #f1f8f4 100%);
+        radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(234, 88, 12, 0.18), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #e9f5ee 100%);
     }
     .tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--create-soft);
-      color: #15803d;
+      background: var(--create-tint);
+      color: var(--create);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(42px, 6.8vw, 88px);
+      font-size: clamp(42px, 6.8vw, 86px);
       line-height: 0.98;
       letter-spacing: -0.03em;
       text-transform: uppercase;
       max-width: 14ch;
       margin-bottom: 20px;
-      background: linear-gradient(95deg, #0b875b 0%, #16a34a 45%, #0ea5e9 100%);
+      background: linear-gradient(95deg, #065f46 0%, #16a34a 45%, #0284c7 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 6px 18px rgba(22, 163, 74, 0.18));
     }
     .hero-accent {
-      background: linear-gradient(90deg, #f28c28 0%, #16a34a 100%);
+      background: linear-gradient(90deg, #ea580c 0%, #eab308 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -80,78 +91,85 @@
       max-width: 62ch;
       font-size: clamp(17px, 2vw, 21px);
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pill {
       padding: 9px 15px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
-      border: 1px solid transparent;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(17, 24, 28, 0.08);
     }
-    .pill-serve   { background: var(--serve-soft);   color: #9a4a06; border-color: rgba(242,140,40,0.35); }
-    .pill-connect { background: var(--connect-soft); color: #7a5a00; border-color: rgba(234,179,8,0.40); }
-    .pill-move    { background: var(--move-soft);    color: #2f363e; border-color: rgba(82,91,102,0.30); }
-    .pill-care    { background: var(--care-soft);    color: #1d4ed8; border-color: rgba(37,99,235,0.30); }
-    .pill-create  { background: var(--create-soft);  color: #15803d; border-color: rgba(22,163,74,0.35); }
+    .pill-serve   { background: var(--serve-grad); }
+    .pill-connect { background: var(--connect-grad); color: #1a1808; }
+    .pill-move    { background: var(--move-grad); }
+    .pill-care    { background: var(--care-grad); }
+    .pill-create  { background: var(--create-grad); }
 
     /* Section 2: 2x2 */
-    section { padding: 76px 0; border-bottom: 1px solid var(--line); }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
+    section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .sec-head { margin-bottom: 28px; }
     h2 { font-size: clamp(28px, 3.8vw, 44px); letter-spacing: -0.02em; }
+
     .grid-2x2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
+      border: 2px solid var(--accent);
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 28px rgba(19, 24, 28, 0.05);
+      box-shadow: 0 14px 32px rgba(17, 24, 28, 0.07);
     }
-    .card-top {
-      padding: 14px 24px;
-      background: var(--soft);
-      border-bottom: 1px solid var(--line);
+    .card-media {
+      position: relative;
+      height: 170px;
+      background: var(--grad);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      align-items: flex-end;
+      padding: 16px 20px;
+      overflow: hidden;
+    }
+    .card-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.58) 100%);
     }
     .badge {
-      font-size: 12px;
+      position: relative;
+      z-index: 1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex: none;
     }
     .card-body {
-      padding: 26px 24px;
+      padding: 24px;
+      background: linear-gradient(180deg, var(--tint) 0%, #ffffff 42%);
       display: grid;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
       align-content: space-between;
     }
-    .card h3 { font-size: 25px; line-height: 1.15; }
+    .card h3 { font-size: 24px; line-height: 1.15; }
     .card p { color: var(--muted); }
     .cta {
       display: inline-flex;
@@ -160,33 +178,28 @@
       margin-top: 8px;
       color: var(--accent);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     /* Section 3: Capability */
     .machine {
-      background: linear-gradient(135deg, #0f3d26 0%, #155e3b 55%, #16a34a 100%);
+      background: var(--create-grad);
       color: #ffffff;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 48px;
       display: grid;
-      gap: 22px;
-      box-shadow: 0 18px 40px rgba(21, 94, 59, 0.22);
+      gap: 20px;
+      box-shadow: 0 20px 44px rgba(21, 128, 61, 0.24);
     }
-    .machine .tag {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      margin-bottom: 0;
-    }
-    .machine p { color: rgba(255, 255, 255, 0.88); max-width: 60ch; font-size: 17px; }
+    .machine .tag { background: rgba(255, 255, 255, 0.18); color: #ffffff; margin-bottom: 0; }
+    .machine p { color: rgba(255, 255, 255, 0.92); max-width: 60ch; font-size: 17px; }
     .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .chip {
       padding: 14px 16px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-weight: 600;
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-weight: 700;
     }
 
     /* Section 4: Why NovaGreen */
@@ -194,11 +207,12 @@
     .why-item {
       background: var(--surface);
       border: 1px solid var(--line);
+      border-top: 4px solid #16a34a;
       border-radius: 16px;
       padding: 24px;
       display: grid;
       gap: 8px;
-      box-shadow: 0 8px 20px rgba(19, 24, 28, 0.04);
+      box-shadow: 0 10px 24px rgba(17, 24, 28, 0.05);
     }
     .why-item strong { font-size: 19px; color: #15803d; }
     .why-item span { color: var(--muted); }
@@ -234,10 +248,11 @@
         <h2>Un material. Multiple posibilități.</h2>
       </div>
       <div class="grid-2x2">
-        <article class="card" style="--accent: var(--serve); --soft: var(--serve-soft);">
-          <div class="card-top">
+        <article class="card" style="--accent: var(--serve); --grad: var(--serve-grad); --tint: var(--serve-tint);">
+          <div class="card-media">
+            <!-- Загрузи images/serve.jpg в репозиторий и раскомментируй строку ниже:
+            <img src="images/serve.jpg" alt="Veselă reutilizabilă HoReCa" /> -->
             <span class="badge">01 / Food &amp; Events · Serve</span>
-            <span class="dot"></span>
           </div>
           <div class="card-body">
             <div>
@@ -248,10 +263,10 @@
           </div>
         </article>
 
-        <article class="card" style="--accent: var(--connect); --soft: var(--connect-soft);">
-          <div class="card-top">
+        <article class="card" style="--accent: var(--connect); --grad: var(--connect-grad); --tint: var(--connect-tint);">
+          <div class="card-media">
+            <!-- <img src="images/connect.jpg" alt="Soluții electrice" /> -->
             <span class="badge">02 / Electro · Connect</span>
-            <span class="dot"></span>
           </div>
           <div class="card-body">
             <div>
@@ -262,10 +277,10 @@
           </div>
         </article>
 
-        <article class="card" style="--accent: var(--move); --soft: var(--move-soft);">
-          <div class="card-top">
+        <article class="card" style="--accent: var(--move); --grad: var(--move-grad); --tint: var(--move-tint);">
+          <div class="card-media">
+            <!-- <img src="images/move.jpg" alt="Logistică și industrie" /> -->
             <span class="badge">03 / Industry &amp; Logistics · Move</span>
-            <span class="dot"></span>
           </div>
           <div class="card-body">
             <div>
@@ -276,10 +291,10 @@
           </div>
         </article>
 
-        <article class="card" style="--accent: var(--care); --soft: var(--care-soft);">
-          <div class="card-top">
+        <article class="card" style="--accent: var(--care); --grad: var(--care-grad); --tint: var(--care-tint);">
+          <div class="card-media">
+            <!-- <img src="images/care.jpg" alt="Sectorul medical" /> -->
             <span class="badge">04 / Medical &amp; Lab · Care</span>
-            <span class="dot"></span>
           </div>
           <div class="card-body">
             <div>
@@ -298,9 +313,7 @@
       <div class="machine">
         <div class="tag">Capacitate industrială · Injecție mase plastice</div>
         <h2>Ai o idee? Noi îi dăm formă.</h2>
-        <p>
-          Dezvoltăm produse din plastic adaptate necesităților afacerii tale.
-        </p>
+        <p>Dezvoltăm produse din plastic adaptate necesităților afacerii tale.</p>
         <div class="chips">
           <div class="chip">Proiectare și dezvoltare produs</div>
           <div class="chip">Realizare și adaptare matrițe</div>
