@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NovaGreen — Concept B2B</title>
+  <link rel="canonical" href="https://skilledmarketer44-art.github.io/novagreen-draft/" />
   <style>
     :root {
       --bg: #f3f7f4;
@@ -33,11 +34,11 @@
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    /* Header */
+    /* Header & Dropdowns */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
@@ -51,10 +52,80 @@
       padding: 10px 0;
     }
     .brand-link img { height: 68px; width: auto; display: block; object-fit: contain; }
-    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
-    .nav a { color: var(--ink); text-decoration: none; }
-    .nav a:hover { color: var(--brand); }
-    .nav-cta { padding: 10px 18px; border-radius: 999px; background: var(--brand); color: #fff !important; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav > a, .drop-btn {
+      color: var(--ink);
+      text-decoration: none;
+      background: none;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav > a:hover, .drop-btn:hover, .nav > a.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 265px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(15, 61, 38, 0.14);
+      z-index: 50;
+    }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu,
+    .dropdown.open .dropdown-menu {
+      display: grid;
+      gap: 4px;
+    }
+    .dropdown-menu a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      display: grid;
+      gap: 2px;
+    }
+    .dropdown-menu a:hover { background: var(--brand-soft); }
+    .dropdown-menu strong { font-size: 14px; color: var(--brand-deep); }
+    .dropdown-menu span { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .nav-cta {
+      padding: 10px 18px !important;
+      border-radius: 999px !important;
+      background: var(--brand) !important;
+      color: #ffffff !important;
+    }
+
+    .burger {
+      display: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     /* Hero */
     .hero {
@@ -80,25 +151,16 @@
       border-radius: 999px;
       margin-bottom: 16px;
     }
-    h1 {
+    .hero h1 {
       font-size: clamp(38px, 5vw, 66px);
       line-height: 1.02;
       letter-spacing: -0.03em;
       color: var(--brand-deep);
       margin-bottom: 18px;
     }
-    h1 span { color: var(--brand); }
-    .hero p {
-      font-size: 18px;
-      color: var(--muted);
-      margin-bottom: 24px;
-      max-width: 54ch;
-    }
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero h1 span { color: var(--brand); }
+    .hero p { font-size: 18px; color: var(--muted); margin-bottom: 24px; max-width: 54ch; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pill {
       padding: 8px 14px;
       border-radius: 999px;
@@ -107,13 +169,14 @@
       background: #ffffff;
       border: 1px solid var(--line);
       color: var(--ink);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
+    .pill:hover { border-color: var(--brand); }
     .pill i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-    /* Hero right panel (ex-banner content adapted to HTML) */
     .hero-panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -124,67 +187,24 @@
       display: grid;
       gap: 20px;
     }
-    .hero-panel-head {
-      display: grid;
-      gap: 6px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    .hero-panel-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--serve);
-    }
-    .hero-panel h2 {
-      font-size: 24px;
-      line-height: 1.2;
-      color: var(--brand-deep);
-    }
-    .hero-panel-sub {
-      font-size: 15px !important;
-      margin-bottom: 0 !important;
-      color: var(--muted);
-    }
-    .pillars-list {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-    }
-    .pillars-list li {
-      display: grid;
-      grid-template-columns: 34px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
+    .hero-panel-head { display: grid; gap: 6px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .hero-panel-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--serve); }
+    .hero-panel h2 { font-size: 24px; line-height: 1.2; }
+    .pillars-list { list-style: none; display: grid; gap: 14px; }
+    .pillars-list li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
     .p-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-weight: 800;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--brand-soft); color: var(--brand);
+      font-weight: 800; font-size: 13px; display: grid; place-items: center;
     }
-    .pillars-list strong {
-      display: block;
-      font-size: 14px;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-    .pillars-list span {
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .pillars-list strong { display: block; font-size: 14px; text-transform: uppercase; }
+    .pillars-list span { font-size: 14px; color: var(--muted); }
 
     /* Sections */
     section { padding: 72px 0; border-bottom: 1px solid var(--line); }
     .sec-head { margin-bottom: 28px; }
     h2 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.02em; color: var(--brand-deep); }
+    .sub { color: var(--muted); max-width: 64ch; font-size: 17px; }
 
     .grid-2x2 {
       display: grid;
@@ -212,7 +232,6 @@
     .card p { color: var(--muted); }
     .cta { color: var(--brand); text-decoration: none; font-weight: 700; margin-top: 4px; }
 
-    /* Develop */
     .machine {
       background: linear-gradient(135deg, #0d2b1c 0%, #155e3b 100%);
       color: #ffffff;
@@ -243,7 +262,6 @@
       font-weight: 600;
     }
 
-    /* Why */
     .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .why-item {
       background: var(--surface);
@@ -256,7 +274,6 @@
     .why-item strong { color: var(--brand); font-size: 18px; }
     .why-item span { color: var(--muted); }
 
-    /* Contacts */
     .contacts-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
     .contact-card, .contact-form {
       background: var(--surface);
@@ -284,7 +301,6 @@
       cursor: pointer;
     }
 
-    /* Footer */
     footer { background: #0d1f16; color: rgba(255, 255, 255, 0.85); padding: 40px 0 24px; }
     .footer-grid {
       display: grid;
@@ -312,17 +328,53 @@
       gap: 12px;
     }
 
-    @media (max-width: 960px) { .hero-grid, .contacts-grid, .footer-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 860px) { .grid-2x2, .why { grid-template-columns: 1fr; } .nav { display: none; } }
+    @media (max-width: 960px) {
+      .hero-grid, .contacts-grid, .footer-grid { grid-template-columns: 1fr; }
+      .burger { display: inline-flex; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 88px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 16px 24px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .nav.open { display: flex; }
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: 0;
+        padding-left: 12px;
+        background: #f7faf8;
+      }
+    }
+    @media (max-width: 860px) { .grid-2x2, .why { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand-link" href="#"><img src="./logo.jpeg" alt="NovaGreen" /></a>
-      <nav class="nav">
-        <a href="#directions">Direcții</a>
-        <a href="#develop">Develop</a>
+      <a class="brand-link" href="./"><img src="./logo.jpeg" alt="NovaGreen" /></a>
+      <button class="burger" type="button" aria-expanded="false" onclick="toggleNav()">Meniu</button>
+      <nav class="nav" id="mainNav">
+        <a href="./" class="active">Pagina principală</a>
+        <div class="dropdown" id="dirDropdown">
+          <button class="drop-btn" type="button" aria-expanded="false" onclick="toggleDrop(event)">
+            Direcții ▾
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="#directions"><strong>SERVE · HoReCa</strong><span>Veselă și accesorii reutilizabile</span></a>
+            <a href="#directions"><strong>CONNECT · Electro</strong><span>Doze, cleme și componente electrice</span></a>
+            <a href="#directions"><strong>MOVE · Logistică</strong><span>Paleți, containere și repere</span></a>
+            <a href="#directions"><strong>CARE · Medical</strong><span>Recipiente și accesorii medicale</span></a>
+            <a href="#develop"><strong>DEVELOP · Echipamente</strong><span>Utilaje nestandard și matrițe</span></a>
+          </div>
+        </div>
         <a href="#why">Avantaje</a>
         <a class="nav-cta" href="#contact">Contacte</a>
       </nav>
@@ -339,10 +391,10 @@
           plus inginerie pentru echipamente nestandard.
         </p>
         <div class="pills">
-          <span class="pill"><i style="background:var(--serve)"></i>SERVE · HoReCa</span>
-          <span class="pill"><i style="background:var(--connect)"></i>CONNECT · Electro</span>
-          <span class="pill"><i style="background:var(--move)"></i>MOVE · Logistică</span>
-          <span class="pill"><i style="background:var(--care)"></i>CARE · Medical</span>
+          <a class="pill" href="#directions"><i style="background:var(--serve)"></i>SERVE · HoReCa</a>
+          <a class="pill" href="#directions"><i style="background:var(--connect)"></i>CONNECT · Electro</a>
+          <a class="pill" href="#directions"><i style="background:var(--move)"></i>MOVE · Logistică</a>
+          <a class="pill" href="#directions"><i style="background:var(--care)"></i>CARE · Medical</a>
         </div>
       </div>
 
@@ -350,37 +402,13 @@
         <div class="hero-panel-head">
           <span class="hero-panel-tag">Focus · Serve &amp; Sustenabilitate</span>
           <h2>Veselă reutilizabilă pentru afaceri pe termen lung</h2>
-          <p class="hero-panel-sub">Standard de calitate gândit pentru cicluri repetate de utilizare.</p>
+          <p class="sub">Standard de calitate gândit pentru cicluri repetate de utilizare.</p>
         </div>
         <ul class="pillars-list">
-          <li>
-            <span class="p-icon">01</span>
-            <div>
-              <strong>Reducem deșeurile</strong>
-              <span>Nu volumul, ci impactul.</span>
-            </div>
-          </li>
-          <li>
-            <span class="p-icon">02</span>
-            <div>
-              <strong>Reducem costurile</strong>
-              <span>Investiție inteligentă, beneficii pe termen lung.</span>
-            </div>
-          </li>
-          <li>
-            <span class="p-icon">03</span>
-            <div>
-              <strong>Oferim siguranță</strong>
-              <span>Materiale rezistente, pentru utilizare intensă.</span>
-            </div>
-          </li>
-          <li>
-            <span class="p-icon">04</span>
-            <div>
-              <strong>Susținem schimbarea</strong>
-              <span>Soluții simple pentru un viitor mai bun.</span>
-            </div>
-          </li>
+          <li><span class="p-icon">01</span><div><strong>Reducem deșeurile</strong><span>Nu volumul, ci impactul.</span></div></li>
+          <li><span class="p-icon">02</span><div><strong>Reducem costurile</strong><span>Investiție inteligentă, beneficii pe termen lung.</span></div></li>
+          <li><span class="p-icon">03</span><div><strong>Oferim siguranță</strong><span>Materiale rezistente, pentru utilizare intensă.</span></div></li>
+          <li><span class="p-icon">04</span><div><strong>Susținem schimbarea</strong><span>Soluții simple pentru un viitor mai bun.</span></div></li>
         </ul>
       </aside>
     </div>
@@ -489,6 +517,7 @@
         </div>
         <div>
           <strong>Navigare</strong>
+          <a href="./">Pagina principală</a>
           <a href="#why">De ce NovaGreen</a>
           <a href="#contact">Contacte</a>
         </div>
@@ -499,5 +528,24 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    function toggleNav() {
+      const nav = document.getElementById('mainNav');
+      const btn = document.querySelector('.burger');
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function toggleDrop(e) {
+      e.stopPropagation();
+      const dd = document.getElementById('dirDropdown');
+      const open = dd.classList.toggle('open');
+      dd.querySelector('.drop-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    document.addEventListener('click', () => {
+      const dd = document.getElementById('dirDropdown');
+      if (dd) dd.classList.remove('open');
+    });
+  </script>
 </body>
 </html>
