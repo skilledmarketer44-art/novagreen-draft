@@ -28,9 +28,9 @@
       --care-grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
       --care-tint: #e8f1ff;
 
-      --create: #15803d;
-      --create-grad: linear-gradient(135deg, #0f3d26 0%, #16a34a 55%, #22c55e 100%);
-      --create-tint: #e3f7eb;
+      --develop: #15803d;
+      --develop-grad: linear-gradient(135deg, #0f3d26 0%, #16a34a 55%, #22c55e 100%);
+      --develop-tint: #e3f7eb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,31 +46,63 @@
 
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
+    /* Top bar with logo */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 74px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 48px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--develop); }
+
     /* Hero */
     .hero {
-      padding: 80px 0 68px;
+      padding: 64px 0 72px;
       border-bottom: 1px solid var(--line);
       background:
         radial-gradient(circle at 85% 20%, rgba(22, 163, 74, 0.22), transparent 45%),
         radial-gradient(circle at 15% 85%, rgba(234, 88, 12, 0.18), transparent 45%),
         linear-gradient(180deg, #ffffff 0%, #e9f5ee 100%);
     }
-    .tag {
-      display: inline-flex;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--create-tint);
-      color: var(--create);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(42px, 6.8vw, 86px);
+      font-size: clamp(40px, 5.6vw, 76px);
       line-height: 0.98;
       letter-spacing: -0.03em;
       text-transform: uppercase;
@@ -88,10 +120,10 @@
       color: transparent;
     }
     .hero p {
-      max-width: 62ch;
-      font-size: clamp(17px, 2vw, 21px);
+      max-width: 56ch;
+      font-size: clamp(16px, 1.8vw, 20px);
       color: var(--muted);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pill {
@@ -106,7 +138,19 @@
     .pill-connect { background: var(--connect-grad); color: #1a1808; }
     .pill-move    { background: var(--move-grad); }
     .pill-care    { background: var(--care-grad); }
-    .pill-create  { background: var(--create-grad); }
+
+    .banner-box {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(17, 24, 28, 0.10);
+    }
+    .banner-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
 
     /* Section 2: 2x2 */
     section { padding: 72px 0; border-bottom: 1px solid var(--line); }
@@ -135,13 +179,6 @@
       align-items: flex-end;
       padding: 16px 20px;
       overflow: hidden;
-    }
-    .card-media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
     .card-media::after {
       content: "";
@@ -181,18 +218,32 @@
       font-weight: 800;
     }
 
-    /* Section 3: Capability */
+    /* Section 3: NovaGreen · Develop */
     .machine {
-      background: var(--create-grad);
+      position: relative;
+      background: var(--develop-grad);
       color: #ffffff;
       border-radius: 24px;
       padding: 48px;
       display: grid;
       gap: 20px;
+      overflow: hidden;
       box-shadow: 0 20px 44px rgba(21, 128, 61, 0.24);
     }
-    .machine .tag { background: rgba(255, 255, 255, 0.18); color: #ffffff; margin-bottom: 0; }
-    .machine p { color: rgba(255, 255, 255, 0.92); max-width: 60ch; font-size: 17px; }
+    .machine-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .machine p { color: rgba(255, 255, 255, 0.92); max-width: 62ch; font-size: 17px; }
     .chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .chip {
       padding: 14px 16px;
@@ -217,32 +268,52 @@
     .why-item strong { font-size: 19px; color: #15803d; }
     .why-item span { color: var(--muted); }
 
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 860px) {
       .grid-2x2, .why { grid-template-columns: 1fr; }
       .machine { padding: 28px; }
+      .nav { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="tag">NovaGreen · Develop</div>
-      <h1>Plastic. Făcut să <span class="hero-accent">reziste.</span></h1>
-      <p>
-        Produse din plastic pentru viața de zi cu zi și industrie.
-        De la veselă reutilizabilă la componente tehnice și soluții personalizate pentru afaceri.
-      </p>
-      <div class="pills">
-        <span class="pill pill-serve">SERVE · HoReCa</span>
-        <span class="pill pill-connect">CONNECT · Electro</span>
-        <span class="pill pill-move">MOVE · Logistică</span>
-        <span class="pill pill-care">CARE · Medical</span>
-        <span class="pill pill-create">CREATE · Custom</span>
-      </div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <img src="./logo.jpeg" alt="NovaGreen" />
+      </a>
+      <nav class="nav">
+        <a href="#directions">Direcții</a>
+        <a href="#develop">Develop</a>
+        <a href="#contact">Avantaje</a>
+      </nav>
     </div>
   </header>
 
-  <section>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Plastic. Făcut să <span class="hero-accent">reziste.</span></h1>
+        <p>
+          Produse din plastic pentru viața de zi cu zi și industrie.
+          De la veselă reutilizabilă la componente tehnice și soluții personalizate pentru afaceri.
+        </p>
+        <div class="pills">
+          <span class="pill pill-serve">SERVE · HoReCa</span>
+          <span class="pill pill-connect">CONNECT · Electro</span>
+          <span class="pill pill-move">MOVE · Logistică</span>
+          <span class="pill pill-care">CARE · Medical</span>
+        </div>
+      </div>
+      <div class="banner-box">
+        <img src="./NovaGreen%20Banner%20ro.jpg" alt="NovaGreen — Plastic made to last" />
+      </div>
+    </div>
+  </section>
+
+  <section id="directions">
     <div class="wrap">
       <div class="sec-head">
         <h2>Un material. Multiple posibilități.</h2>
@@ -250,8 +321,6 @@
       <div class="grid-2x2">
         <article class="card" style="--accent: var(--serve); --grad: var(--serve-grad); --tint: var(--serve-tint);">
           <div class="card-media">
-            <!-- Загрузи images/serve.jpg в репозиторий и раскомментируй строку ниже:
-            <img src="images/serve.jpg" alt="Veselă reutilizabilă HoReCa" /> -->
             <span class="badge">01 / Food &amp; Events · Serve</span>
           </div>
           <div class="card-body">
@@ -265,7 +334,6 @@
 
         <article class="card" style="--accent: var(--connect); --grad: var(--connect-grad); --tint: var(--connect-tint);">
           <div class="card-media">
-            <!-- <img src="images/connect.jpg" alt="Soluții electrice" /> -->
             <span class="badge">02 / Electro · Connect</span>
           </div>
           <div class="card-body">
@@ -279,7 +347,6 @@
 
         <article class="card" style="--accent: var(--move); --grad: var(--move-grad); --tint: var(--move-tint);">
           <div class="card-media">
-            <!-- <img src="images/move.jpg" alt="Logistică și industrie" /> -->
             <span class="badge">03 / Industry &amp; Logistics · Move</span>
           </div>
           <div class="card-body">
@@ -293,7 +360,6 @@
 
         <article class="card" style="--accent: var(--care); --grad: var(--care-grad); --tint: var(--care-tint);">
           <div class="card-media">
-            <!-- <img src="images/care.jpg" alt="Sectorul medical" /> -->
             <span class="badge">04 / Medical &amp; Lab · Care</span>
           </div>
           <div class="card-body">
@@ -308,12 +374,14 @@
     </div>
   </section>
 
-  <section>
+  <section id="develop">
     <div class="wrap">
       <div class="machine">
-        <div class="tag">Capacitate industrială · Injecție mase plastice</div>
+        <div class="machine-tag">NovaGreen · Develop · Echipamente atipice</div>
         <h2>Ai o idee? Noi îi dăm formă.</h2>
-        <p>Dezvoltăm produse din plastic adaptate necesităților afacerii tale.</p>
+        <p>
+          Direcție dedicată echipamentelor nestandard și proiectelor la comandă — de la schiță și matrițe până la injecție mase plastice.
+        </p>
         <div class="chips">
           <div class="chip">Proiectare și dezvoltare produs</div>
           <div class="chip">Realizare și adaptare matrițe</div>
