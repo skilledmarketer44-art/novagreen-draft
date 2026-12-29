@@ -224,9 +224,8 @@
 
     const grid = document.getElementById('products-grid');
     grid.innerHTML = PRODUCTS.map((p) => `
-      <article class="product-card">
+            <article class="product-card">
         <div class="product-media">
-          <span class="product-badge">Foto #${p.n}</span>
           <img src="../images/products/${p.n}.jpg" alt="${p.title}" onerror="this.style.display='none'" />
         </div>
         <div class="product-body">
