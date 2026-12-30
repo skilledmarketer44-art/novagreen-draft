@@ -9,12 +9,19 @@
     <footer class="footer" id="contact">
       <div class="wrap">
         <div class="footer-grid">
-          <div>
+          <div class="footer-info">
             <div class="footer-brand">NovaGreen</div>
-            <p>Producție locală și soluții B2B pentru parteneri comerciali.</p>
+            <p class="footer-lead">Producție locală și soluții B2B pentru parteneri comerciali.</p>
+
             <div class="footer-contacts">
-              <div><span>Adresă</span><p>str. Nicolae Milescu Spătaru 75, Chișinău</p></div>
-              <div class="footer-phone"><span>Telefon</span><a href="tel:+37360911878">060911878</a></div>
+              <div class="footer-contact-item">
+                <span>Adresă</span>
+                <p>str. Nicolae Milescu Spătaru 75, Chișinău</p>
+              </div>
+              <div class="footer-contact-item footer-phone">
+                <span>Telefon</span>
+                <a href="tel:+37360911878">060911878</a>
+              </div>
             </div>
 
             <div class="footer-mail-callout">
@@ -30,13 +37,24 @@
 
           <div class="footer-form-wrap">
             <h3>Contactați-ne</h3>
-            <form class="footer-form" id="novagreen-contact-form" action="mailto:contact@novagreen.md" method="post" enctype="text/plain">
+            <form
+              class="footer-form"
+              id="novagreen-contact-form"
+              action="mailto:contact@novagreen.md"
+              method="post"
+              enctype="text/plain"
+            >
               <div class="form-row">
                 <input type="text" name="name" placeholder="Nume / Companie" required />
                 <input type="email" name="email" placeholder="Email" required />
               </div>
               <input type="tel" name="phone" placeholder="Telefon" />
-              <textarea id="contact-message" name="message" placeholder="Direcția, categoria și volumul estimat..." required></textarea>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Direcția, categoria și volumul estimat..."
+                required
+              ></textarea>
               <button type="submit">Trimite mesajul</button>
             </form>
           </div>
