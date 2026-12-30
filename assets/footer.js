@@ -30,7 +30,7 @@
         line-height: 1.22;
         font-weight: 700;
         letter-spacing: -0.015em;
-        color: #ffb38a;
+        color: #7ce0a8;
       }
 
       #site-footer .footer a.footer-pill-btn {
