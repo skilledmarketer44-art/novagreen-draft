@@ -14,7 +14,7 @@
             <p>Producție locală și soluții B2B pentru parteneri comerciali.</p>
             <div class="footer-contacts">
               <div><span>Adresă</span><p>str. Nicolae Milescu Spătaru 75, Chișinău</p></div>
-              <div><span>Telefon</span><a href="tel:+37360911878">060911878</a></div>
+              <div class="footer-phone"><span>Telefon</span><a href="tel:+37360911878">060911878</a></div>
             </div>
 
             <div class="footer-mail-callout">
