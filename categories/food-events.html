@@ -289,9 +289,11 @@
     .footer-bottom a { color: #ffffff; text-decoration: none; }
 
 
-    @media (max-width: 960px) {
+       @media (max-width: 960px) {
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid, .form-row { grid-template-columns: 1fr; }
     }
+
     @media (max-width: 640px) {
       .products-grid { grid-template-columns: 1fr; }
       .nav { display: none; }
