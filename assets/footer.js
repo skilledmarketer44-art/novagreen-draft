@@ -13,15 +13,16 @@
             <div class="footer-brand">NovaGreen</div>
             <p>Producție locală și soluții B2B pentru parteneri comerciali.</p>
             <div class="footer-contacts">
-              <div><span>Adresă</span><p>Se completează conform datelor clientului</p></div>
-              <div><span>Telefon</span><a href="tel:+37300000000">+373 00 000 000</a></div>
-              <div><span>Email</span><a href="mailto:contact@novagreen.example">contact@novagreen.example</a></div>
+              <div><span>Adresă</span><p>str. Nicolae Milescu Spătaru 75, Chișinău</p></div>
+              <div><span>Telefon</span><a href="tel:+37360911878">060911878</a></div>
+              <div><span>Email</span><a href="mailto:novagreen.moldova@gmail.com">novagreen.moldova@gmail.com</a></div>
+              <div><span>Portal email</span><a href="mailto:contact@novagreen.md">Contactează-ne</a></div>
             </div>
           </div>
 
           <div class="footer-form-wrap">
             <h3>Contactați-ne</h3>
-            <form class="footer-form" id="novagreen-contact-form" action="mailto:contact@novagreen.example" method="post" enctype="text/plain">
+            <form class="footer-form" id="novagreen-contact-form" action="mailto:contact@novagreen.md" method="post" enctype="text/plain">
               <div class="form-row">
                 <input type="text" name="name" placeholder="Nume / Companie" required />
                 <input type="email" name="email" placeholder="Email" required />
