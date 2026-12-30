@@ -193,30 +193,30 @@
 
   <div id="site-footer"></div>
 
-  <script>
+    <script>
     const PRODUCTS = [
-      { n: 1, sku: 'NG-001', title: 'Pahar din plastic PP 100 ml', desc: 'Pahar reutilizabil din polipropilenă (PP), ideal pentru servirea băuturilor, degustări, evenimente și catering.' },
-      { n: 2, sku: 'NG-002', title: 'Pahar din plastic PP 200 ml', desc: 'Pahar reutilizabil din polipropilenă, potrivit pentru apă, sucuri și alte băuturi în HoReCa.' },
-      { n: 3, sku: 'NG-003', title: 'Pahar tip vin cu picioruș detașabil', desc: 'Pahar transparent din PP, reutilizabil, cu picioruș detașabil pentru depozitare și transport compact.' },
-      { n: 4, sku: 'NG-004', title: 'Bol pentru desert, cu picioruș detașabil', desc: 'Bol reutilizabil din PP pentru deserturi, fructe și înghețată, cu picioruș detașabil.' },
-      { n: 5, sku: 'NG-005', title: 'Farfurie plată din plastic PP', desc: 'Farfurie plată reutilizabilă din PP, potrivită pentru preparate principale la evenimente și catering.' },
-      { n: 6, sku: 'NG-006', title: 'Salatieră din plastic PP', desc: 'Salatieră reutilizabilă din PP pentru salate, fructe și preparate reci.' },
-      { n: 7, sku: 'NG-007', title: 'Bol adânc din plastic PP', desc: 'Bol adânc reutilizabil din PP pentru supe, ciorbe și alte preparate.' },
-      { n: 8, sku: 'NG-008', title: 'Furculiță', desc: 'Furculiță reutilizabilă din PP pentru evenimente, terase, catering și HoReCa.' },
-      { n: 9, sku: 'NG-009', title: 'Lingură', desc: 'Lingură reutilizabilă din PP, practică pentru restaurante, catering și evenimente.' },
-      { n: 10, sku: 'NG-010', title: 'Cuțit', desc: 'Cuțit reutilizabil din PP cu design practic pentru servirea preparatelor.' },
-      { n: 11, sku: 'NG-011', title: 'Linguriță pentru desert', desc: 'Linguriță reutilizabilă din PP pentru deserturi, iaurt, înghețată și gustări.' },
-      { n: 12, sku: 'NG-—', title: 'Pahar pliant cu capac', desc: 'Pahar compact, ușor și pliabil cu capac protector pentru birou, călătorii și deplasări.' },
-      { n: 13, sku: 'NG-—', title: 'Recipient pentru lactate', desc: 'Ambalaje din plastic pentru iaurt, smântână și alte produse alimentare, adaptabile producătorilor.' }
+      { n: 1, sku: 'NG-001', img: '1. Pahar din plastic PP 100 ml.png', title: 'Pahar din plastic PP 100 ml', desc: 'Pahar reutilizabil din polipropilenă (PP), ideal pentru servirea băuturilor, degustări, evenimente și catering.' },
+      { n: 2, sku: 'NG-002', img: '2. Pahar din plastic PP 200 ml.png', title: 'Pahar din plastic PP 200 ml', desc: 'Pahar reutilizabil din polipropilenă, potrivit pentru apă, sucuri și alte băuturi în HoReCa.' },
+      { n: 3, sku: 'NG-003', img: '3. Pahar tip vin cu picioruș detașabil.png', title: 'Pahar tip vin cu picioruș detașabil', desc: 'Pahar transparent din PP, reutilizabil, cu picioruș detașabil pentru depozitare și transport compact.' },
+      { n: 4, sku: 'NG-004', img: '4. Bol pentru desert, cu picioruș detașabil.png', title: 'Bol pentru desert, cu picioruș detașabil', desc: 'Bol reutilizabil din PP pentru deserturi, fructe și înghețată, cu picioruș detașabil.' },
+      { n: 5, sku: 'NG-005', img: '5. Farfurie plată din plastic PP.png', title: 'Farfurie plată din plastic PP', desc: 'Farfurie plată reutilizabilă din PP, potrivită pentru preparate principale la evenimente și catering.' },
+      { n: 6, sku: 'NG-006', img: '6. Salatieră din plastic PP.png', title: 'Salatieră din plastic PP', desc: 'Salatieră reutilizabilă din PP pentru salate, fructe și preparate reci.' },
+      { n: 7, sku: 'NG-007', img: '7. Bol adânc din plastic PP.png', title: 'Bol adânc din plastic PP', desc: 'Bol adânc reutilizabil din PP pentru supe, ciorbe și alte preparate.' },
+      { n: 8, sku: 'NG-008', img: '8. Furculiță.png', title: 'Furculiță', desc: 'Furculiță reutilizabilă din PP pentru evenimente, terase, catering și HoReCa.' },
+      { n: 9, sku: 'NG-009', img: '9. Lingură.png', title: 'Lingură', desc: 'Lingură reutilizabilă din PP, practică pentru restaurante, catering și evenimente.' },
+      { n: 10, sku: 'NG-010', img: '10. Cuțit.png', title: 'Cuțit', desc: 'Cuțit reutilizabil din PP cu design practic pentru servirea preparatelor.' },
+      { n: 11, sku: 'NG-011', img: '11. Linguriță pentru desert.png', title: 'Linguriță pentru desert', desc: 'Linguriță reutilizabilă din PP pentru deserturi, iaurt, înghețată și gustări.' },
+      { n: 12, sku: 'NG-—', img: '12. Pahar pliant cu capac.png', title: 'Pahar pliant cu capac', desc: 'Pahar compact, ușor și pliabil cu capac protector pentru birou, călătorii și deplasări.' },
+      { n: 13, sku: 'NG-—', img: '13. Recipient pentru lactate.png', title: 'Recipiente din plastic pentru produse lactate (de la 90 ml)', desc: 'Ambalaje din plastic pentru iaurt, smântână și alte produse alimentare, adaptabile producătorilor.' }
     ];
 
     const grid = document.getElementById('products-grid');
     grid.innerHTML = PRODUCTS.map((p) => {
-      const fileName = encodeURIComponent(`${p.n}. ${p.title}.jpeg`);
+      const src = `../images/products/${encodeURIComponent(p.img)}`;
       return `
         <article class="product-card">
           <div class="product-media">
-            <img src="../images/products/${fileName}" alt="${p.title}" onerror="this.style.display='none'" />
+            <img src="${src}" alt="${p.title}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'Foto lipsă' }))" />
           </div>
           <div class="product-body">
             <h2>${p.title}</h2>
@@ -228,6 +228,7 @@
       `;
     }).join('');
   </script>
+
   <script src="../assets/footer.js"></script>
 </body>
 </html>
