@@ -354,7 +354,7 @@
       { n: 23, sku: 'NG-023', img: '23_Recipient_pentru_deseuri_medicale.PNG', title: 'Recipient pentru deșeuri medicale înțepătoare și tăietoare', desc: 'Recipient rigid de siguranță pentru colectarea deșeurilor medicale ascuțite, înțepătoare și tăietoare.' },
       { n: 24, sku: 'NG-024', img: '24_Ambalaje_farmaceutice.png', title: 'Ambalaje farmaceutice (flacoane, recipiente și picurători)', desc: 'Gamă de flacoane, recipiente și picurători pentru produse farmaceutice, soluții și suplimente.' },
       { n: 25, sku: 'NG-025', img: '25_Holder.png', title: 'Holder', desc: 'Suport / holder ergonomic pentru prelevare și manipulare în proceduri medicale și de laborator.' }
-    ];[cite: 10, 11, 12, 13, 14, 15]
+    ];
 
     function getCandidates(p) {
       const base = p.img.replace(/(_2)?\.(png|jpe?g|webp)$/i, '');
