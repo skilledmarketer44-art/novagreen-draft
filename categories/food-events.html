@@ -232,6 +232,62 @@
       cursor: pointer;
     }
     .lightbox-close:hover { background: var(--accent); }
+    
+        /* Shared Footer */
+    .footer { padding: 60px 0 28px; background: #0f172a; color: #e2e8f0; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-brand { font-size: 42px; font-weight: 800; color: #ffffff; margin-bottom: 10px; }
+    .footer-contacts { display: grid; gap: 14px; margin-top: 18px; }
+    .footer-contacts span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4ade80;
+      font-weight: 700;
+    }
+    .footer-contacts a, .footer-contacts p { color: #ffffff; text-decoration: none; font-size: 16px; }
+    .footer-form-wrap { background: #ffffff; color: var(--ink); border-radius: 20px; padding: 26px; }
+    .footer-form-wrap h3 { font-size: 20px; color: var(--brand-deep); margin-bottom: 14px; }
+    .footer-form { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .footer-form input, .footer-form textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font: inherit;
+      font-size: 14px;
+    }
+    .footer-form textarea { min-height: 96px; resize: vertical; }
+    .footer-form button {
+      justify-self: start;
+      padding: 11px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #064e3b 0%, #10b981 100%);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .footer-bottom a { color: #ffffff; text-decoration: none; }
+
 
     @media (max-width: 960px) {
       .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
