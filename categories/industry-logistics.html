@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industry &amp; Logistics — NovaGreen</title>
+  <style>
+    :root {
+      --bg: #eef4f0;
+      --surface: #ffffff;
+      --ink: #11181c;
+      --muted: #475569;
+      --line: rgba(17, 24, 28, 0.11);
+      --brand-deep: #064e3b;
+      --brand-mid: #15803d;
+      --accent: #ea580c;
+      --grad: linear-gradient(135deg, #ff6a00 0%, #f59e0b 100%);
+      --tint: #fff1e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: #ffffff;
+      border-bottom: 2px solid rgba(21, 128, 61, 0.18);
+    }
+    .topbar-inner {
+      min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand-link img { height: 54px; width: auto; display: block; object-fit: contain; }
+    .nav { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; }
+    .nav a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
+    .nav a:hover { background: #ecfdf5; color: var(--brand-deep); }
+    .nav-cta { background: var(--brand-deep) !important; color: #fff !important; border-radius: 999px !important; padding: 10px 18px !important; }
+
+    /* Cat Hero */
+    .cat-hero {
+      padding: 48px 0;
+      background: linear-gradient(180deg, #ffffff 0%, var(--tint) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .back-link { display: inline-block; margin-bottom: 14px; color: var(--brand-deep); font-weight: 700; text-decoration: none; }
+    .cat-hero h1 { font-size: clamp(32px, 4vw, 48px); color: var(--brand-deep); margin-bottom: 8px; }
+    .cat-hero p { color: var(--muted); font-size: 17px; max-width: 64ch; }
+
+    /* Products Grid */
+    .catalog { padding: 48px 0 72px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid rgba(21, 128, 61, 0.16);
+      border-top: 5px solid var(--accent);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 10px 26px rgba(6, 78, 59, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 34px rgba(234, 88, 12, 0.16);
+    }
+    .product-media {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(17, 24, 28, 0.08);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: zoom-in;
+      text-align: center;
+      gap: 6px;
+    }
+    .product-media small {
+      font-size: 11px;
+      font-weight: 400;
+      color: #64748b;
+      word-break: break-all;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      max-width: 210px;
+      max-height: 210px;
+      object-fit: contain;
+      filter: contrast(1.06) saturate(1.12);
+      display: block;
+      transition: transform 0.2s ease;
+    }
+    .product-card:hover .product-media img {
+      transform: scale(1.03);
+    }
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .product-body h2 {
+      font-size: 19px;
+      line-height: 1.3;
+      color: var(--brand-deep);
+    }
+    .product-sku {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .product-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .product-btn {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--grad);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .product-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-panel {
+      position: relative;
+      width: min(860px, 100%);
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+    .lightbox-media {
+      background: #ffffff;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      max-height: 68vh;
+      border-bottom: 1px solid var(--line);
+    }
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 60vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-meta {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .lightbox-title { font-size: 18px; font-weight: 800; color: var(--brand-deep); }
+    .lightbox-sku {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: var(--accent); }
+
+    /* Shared Footer */
+    .footer { padding: 60px 0 28px; background: #0f172a; color: #e2e8f0; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-brand { font-size: 42px; font-weight: 800; color: #ffffff; margin-bottom: 10px; }
+    .footer-contacts { display: grid; gap: 14px; margin-top: 18px; }
+    .footer-contacts span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4ade80;
+      font-weight: 700;
+    }
+    .footer-contacts a, .footer-contacts p { color: #ffffff; text-decoration: none; font-size: 16px; }
+    .footer-form-wrap { background: #ffffff; color: var(--ink); border-radius: 20px; padding: 26px; }
+    .footer-form-wrap h3 { font-size: 20px; color: var(--brand-deep); margin-bottom: 14px; }
+    .footer-form { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .footer-form input, .footer-form textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font: inherit;
+      font-size: 14px;
+    }
+    .footer-form textarea { min-height: 96px; resize: vertical; }
+    .footer-form button {
+      justify-self: start;
+      padding: 11px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #064e3b 0%, #10b981 100%);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .footer-bottom a { color: #ffffff; text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid, .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="../index.html"><img src="../logo.jpeg" alt="NovaGreen" /></a>
+      <nav class="nav">
+        <a href="../index.html">Pagina principală</a>
+        <a href="food-events.html">Food &amp; Events</a>
+        <a href="electro.html">Electro</a>
+        <a href="medical-lab.html">Medical &amp; Lab</a>
+        <a href="#contact" class="nav-cta">Solicită ofertă</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cat-hero">
+    <div class="wrap">
+      <a class="back-link" href="../index.html#categories">← Înapoi la categorii</a>
+      <h1>Industry &amp; Logistics</h1>
+      <p>Produse pentru industrie și logistică: țigle din plastic, europaleți din plastic și cleme de fixare.</p>
+    </div>
+  </section>
+
+  <main class="catalog">
+    <div class="wrap">
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Închide">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <div class="lightbox-title" id="lightbox-title"></div>
+          <div class="lightbox-sku" id="lightbox-sku"></div>
+        </div>
+        <a class="product-btn" id="lightbox-cta" href="#contact">Solicită ofertă</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const IMG_BASE = '../images/products/';
+
+    const PRODUCTS = [
+      { n: 26, sku: 'NG-026', img: '26_tigla_din_plastic.png', title: 'Țiglă din plastic', desc: 'Panou / țiglă ondulată din plastic rezistent pentru acoperișuri, copertine și aplicații industriale.' },
+      { n: 27, sku: 'NG-027', img: '27_Euro_palet_din_plastic.png', title: 'Euro palet din plastic', desc: 'Europalet industrial din plastic pentru depozitare, manipulare cu stivuitorul și transport logistic.' },
+      { n: 28, sku: 'NG-028', img: '28_Clame_pentru_fixare.PNG', title: 'Cleme pentru fixare', desc: 'Cleme din plastic cu închidere rapidă pentru fixarea și susținerea tuburilor, cablurilor sau elementelor tehnice.' }
+    ];
+
+    function getCandidates(p) {
+      const base = p.img.replace(/(_2)?\.(png|jpe?g|webp)$/i, '');
+      const candidates = [
+        p.img,
+        p.img.normalize('NFC'),
+        p.img.normalize('NFD'),
+        `${base}.png`,
+        `${base}.PNG`,
+        `${base}_2.png`,
+        `${base}.jpg`,
+        `${p.n}.png`,
+        `${p.n}.jpg`
+      ];
+      return [...new Set(candidates)].map((name) => `${IMG_BASE}${encodeURIComponent(name)}`);
+    }
+
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = PRODUCTS.map((p, idx) => {
+      const urls = getCandidates(p);
+      return `
+        <article class="product-card">
+          <div class="product-media" data-zoom-index="${idx}" title="Click pentru mărire">
+            <img
+              src="${urls[0]}"
+              data-candidates='${JSON.stringify(urls)}'
+              data-step="0"
+              alt="${p.title}"
+            />
+          </div>
+          <div class="product-body">
+            <h2>${p.title}</h2>
+            <div class="product-sku">Cod produs: ${p.sku}</div>
+            <p>${p.desc}</p>
+            <a class="product-btn" href="#contact" data-inquiry="${p.title} (${p.sku})">Solicită ofertă</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.product-media img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const list = JSON.parse(img.dataset.candidates || '[]');
+        const nextStep = Number(img.dataset.step || 0) + 1;
+        if (nextStep < list.length) {
+          img.dataset.step = String(nextStep);
+          img.src = list[nextStep];
+          return;
+        }
+        console.warn('Missing image for product:', img.alt, list);
+        const media = img.closest('.product-media');
+        media.dataset.missing = '1';
+        media.style.cursor = 'default';
+        media.innerHTML = `<span>Foto lipsă</span><small>${list[0] || ''}</small>`;
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxSku = document.getElementById('lightbox-sku');
+    const lightboxCta = document.getElementById('lightbox-cta');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(idx) {
+      const p = PRODUCTS[idx];
+      if (!p) return;
+      const media = grid.querySelector(`.product-media[data-zoom-index="${idx}"]`);
+      if (!media || media.dataset.missing === '1') return;
+      const img = media.querySelector('img');
+      if (!img) return;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = p.title;
+      lightboxTitle.textContent = p.title;
+      lightboxSku.textContent = `Cod produs: ${p.sku}`;
+      lightboxCta.dataset.inquiry = `${p.title} (${p.sku})`;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    grid.addEventListener('click', (e) => {
+      const media = e.target.closest('.product-media');
+      if (!media) return;
+      openLightbox(Number(media.dataset.zoomIndex));
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightboxCta.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+    });
+  </script>
+
+  <script src="../assets/footer.js"></script>
+</body>
+</html>
