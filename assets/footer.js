@@ -20,7 +20,7 @@
               </div>
               <div class="footer-contact-item footer-phone">
                 <span>Telefon</span>
-                <a href="tel:+37360911878">060911878</a>
+                <a href="tel:+37360911878">+37360911878</a>
               </div>
             </div>
 
