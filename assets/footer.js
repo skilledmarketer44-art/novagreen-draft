@@ -6,6 +6,57 @@
   const homePrefix = isCategoryPage ? '../' : '';
 
   target.innerHTML = `
+    <style>
+      #site-footer .footer .footer-contacts .footer-phone {
+        margin-bottom: 36px;
+      }
+
+      #site-footer .footer .footer-contacts .footer-phone a {
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+
+      #site-footer .footer .footer-mail-callout {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      #site-footer .footer .footer-mail-caption {
+        margin: 0;
+        font-size: 23px;
+        line-height: 1.22;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #ffb38a;
+      }
+
+      #site-footer .footer a.footer-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        max-width: 100%;
+        padding: 16px 34px;
+        border-radius: 999px;
+        background: #ff8a5b;
+        color: #0b1120;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        box-sizing: border-box;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+
+      #site-footer .footer a.footer-pill-btn:hover {
+        background: #ffa076;
+        transform: translateY(-1px);
+      }
+    </style>
+
     <footer class="footer" id="contact">
       <div class="wrap">
         <div class="footer-grid">
@@ -20,7 +71,7 @@
               </div>
               <div class="footer-contact-item footer-phone">
                 <span>Telefon</span>
-                <a href="tel:+37360911878">+37360911878</a>
+                <a href="tel:+37360911878">060911878</a>
               </div>
             </div>
 
