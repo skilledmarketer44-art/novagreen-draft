@@ -21,7 +21,7 @@
 
           <div class="footer-form-wrap">
             <h3>Contactați-ne</h3>
-            <form class="footer-form" id="novagreen-contact-form" action="mailto:contact@novagreen.example" method="post" enctype="text/plain">
+            <form class="footer-form" id="novagreen-contact-form" action="mailto:contact@novagreen.md" method="post" enctype="text/plain">
               <div class="form-row">
                 <input type="text" name="name" placeholder="Nume / Companie" required />
                 <input type="email" name="email" placeholder="Email" required />
@@ -33,11 +33,19 @@
           </div>
         </div>
 
-        <a class="footer-email-btn" href="mailto:contact@novagreen.md?subject=Solicitare%20ofert%C4%83%20NovaGreen">Email</a>
+        <div class="footer-mail-callout">
+          <span class="footer-mail-caption">Solicită ofertă prin e-mail</span>
+          <a
+            class="footer-pill-btn"
+            href="mailto:contact@novagreen.md?subject=Solicitare%20ofert%C4%83%20NovaGreen"
+          >
+            Scrie-ne pe e-mail
+          </a>
+        </div>
 
         <div class="footer-bottom">
           <span>© 2026 NovaGreen</span>
-          <a href="#top">Înapoi sus ↑</a>
+          <a href="${homePrefix}#top">Înapoi sus ↑</a>
         </div>
       </div>
     </footer>
