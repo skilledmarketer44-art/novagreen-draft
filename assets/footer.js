@@ -15,7 +15,16 @@
             <div class="footer-contacts">
               <div><span>Adresă</span><p>str. Nicolae Milescu Spătaru 75, Chișinău</p></div>
               <div><span>Telefon</span><a href="tel:+37360911878">060911878</a></div>
-              <div><span>Email</span><a href="mailto:novagreen.moldova@gmail.com">novagreen.moldova@gmail.com</a></div>
+            </div>
+
+            <div class="footer-mail-callout">
+              <p class="footer-mail-caption">Povestiți-ne despre proiectul Dvs.</p>
+              <a
+                class="footer-pill-btn"
+                href="mailto:contact@novagreen.md?subject=Solicitare%20ofert%C4%83%20NovaGreen"
+              >
+                contact@novagreen.md
+              </a>
             </div>
           </div>
 
@@ -31,16 +40,6 @@
               <button type="submit">Trimite mesajul</button>
             </form>
           </div>
-        </div>
-
-        <div class="footer-mail-callout">
-          <span class="footer-mail-caption">Solicită ofertă prin e-mail</span>
-          <a
-            class="footer-pill-btn"
-            href="mailto:contact@novagreen.md?subject=Solicitare%20ofert%C4%83%20NovaGreen"
-          >
-            Scrie-ne pe e-mail
-          </a>
         </div>
 
         <div class="footer-bottom">
